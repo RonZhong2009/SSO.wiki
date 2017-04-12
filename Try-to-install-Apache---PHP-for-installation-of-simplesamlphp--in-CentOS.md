@@ -73,6 +73,7 @@ phpinfo();
 
 放到apache的htdocs目录下，重启apache,在浏览器打开http://127.0.0.1/a.php
 
+```
 ============================================
  I have installed php-5.6.30 and httpd-2.2.32, with those versions I encountered this build issues:
 1.
@@ -114,4 +115,4 @@ Just show the code in it directly.
 ***************solution: install the apache first, and assign its path in the configure arguments of php for installing it
 just like the instructions in the previous section.
 
-
+```
