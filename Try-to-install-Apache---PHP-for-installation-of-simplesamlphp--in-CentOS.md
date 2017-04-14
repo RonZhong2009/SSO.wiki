@@ -105,7 +105,10 @@ I recommend you use the first one, otherwise you still need to export environmen
 Fatal error: Call to undefined function openssl_random_pseudo_bytes() in /var/simplesamlphp/lib/SimpleSAML/SessionHandlerPHP.php on line 169
 ***************solution: reinstall the php with openssl
 ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-openssl
-
+update to :
+./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-openssl --with-libzip --enable-zip
+otherwise, it may get error:
+Fatal error: Call to undefined function gzinflate() in /var/simplesamlphp/vendor/simplesamlphp/saml2/src/SAML2/HTTPRedirect.php on line 113
 
 ============================================
 3.
