@@ -45,7 +45,6 @@
 > ***
 
 > ***
-
 `
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -67,7 +66,7 @@
 </head>
 <body>
 <p>SSL
-<ul><li>content of SSL certificate
+<ul><li>content of CA certificate
 <ul><li>Version 
 
 </li>
@@ -119,7 +118,59 @@
 
 </ul>
 </li>
-<li>request for a SSL certificate
+<li>digital signature scheme
+<ul><li>&nbsp;
+<ul><li>reasons
+<ul><li>Authentication(for sender's ID)
+
+</li>
+<li>Integrity(for msg)
+
+</li>
+<li>Non-repudiation(for verifying sender's action)
+
+</li>
+
+</ul>
+</li>
+<li>contains
+<ul><li>A key generation algorithm
+<ul><li><p>selects a private key uniformly at random from a set of possible private keys--&gt; the private key and a corresponding public key.
+</li>
+</ul>
+</li>
+<li>A signing algorithm
+<ul><li> given a message and a private key, produces a signature.
+
+</li>
+
+</ul>
+</li>
+<li>A signature verifying algorithm 
+<ul><li><p>given the message, public key and signature, either accepts or rejects the message's claim to authenticity.
+</li>
+</ul>
+</li>
+
+</ul>
+</li>
+
+</ul>
+</li>
+
+</ul>
+</li>
+<li>Update the status of CA certifiate
+<ul><li>CRL: retrieve the copy from the CA between a regular time, then update the CERs with the new copy
+
+</li>
+<li>OCSP: query the status of CA certificate instantly
+
+</li>
+
+</ul>
+</li>
+<li>request for a CA certificate
 <ul><li>step1. make a CSR(Certificate Signing Request) file , by the applicant
 <ul><li>Outputs(during the processing)
 <ul><li>public key: &nbsp;is just the CSR file
@@ -215,6 +266,20 @@
 </ul>
 </li>
 
+</ul>
+</li>
+<li>SSO related
+<ul><li><p>Temporary certificates and single sign-on. This approach involves a server that acts as an offline certificate authority within a single sign-on system. A single sign-on server will issue digital certificates into the client system, but never stores them. Users can execute programs, etc. with the temporary certificate. It is common to find this solution variety with X.509-based certificates.
+</li>
+</ul>
+</li>
+<li>file types in SSL certificate
+<ul><li><p>.pem &#8211;&nbsp;(Privacy-enhanced Electronic Mail) Base64 encoded DER certificate, enclosed between "-----BEGIN CERTIFICATE-----" and "-----END CERTIFICATE-----"
+<p>.cer, .crt, .der: &nbsp;usually in binary DER form, but Base64-encoded certificates are common too (see .pem above)
+<p>.p7b, .p7c &#8211;&nbsp;PKCS#7 SignedData structure without data, just certificate(s) or CRL(s)
+<p>.p12 &#8211;&nbsp;PKCS#12, may contain certificate(s) (public) and private keys (password protected)
+<p>.pfx &#8211;&nbsp;PFX, predecessor of PKCS#12 (usually contains data in PKCS#12 format, e.g., with PFX files generated in IIS)
+</li>
 </ul>
 </li>
 
